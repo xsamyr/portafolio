@@ -10,6 +10,7 @@ export interface SocialLink {
 
 export interface Profile {
   name: string
+  shortName: string
   initials: string
   role: string
   headline: string

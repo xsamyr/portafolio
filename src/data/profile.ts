@@ -4,6 +4,7 @@ import type { Profile, SocialLink } from '@/types'
 
 export const profile: Profile = {
   name: 'Samyr Hydeki Jauregui Angulo',
+  shortName: 'Samyr Jauregui',
   initials: 'S.',
   role: 'Frontend Developer',
   headline: 'Ingeniero Informático',

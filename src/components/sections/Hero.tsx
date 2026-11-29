@@ -92,9 +92,9 @@ export function Hero() {
 
         <motion.h1
           variants={item}
-          className="font-heading text-[clamp(3.5rem,13vw,9rem)] leading-none font-bold tracking-tight text-gradient uppercase"
+          className="font-heading text-[clamp(2.25rem,7vw,5rem)] leading-[1.05] font-bold tracking-tight text-balance text-gradient uppercase"
         >
-          {profile.name}
+          {profile.shortName}
         </motion.h1>
 
         <motion.div
