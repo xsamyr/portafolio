@@ -1,6 +1,7 @@
 'use client'
 
 import { motion, type Variants } from 'motion/react'
+import Image from 'next/image'
 import { ArrowDown, Download } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { GithubIcon, LinkedinIcon } from '@/components/icons/BrandIcons'
@@ -81,9 +82,20 @@ export function Hero() {
         animate="show"
         className="relative z-10 flex w-full max-w-4xl flex-col items-center text-center"
       >
+        <motion.div variants={item} className="mb-6">
+          <Image
+            src="/samyr.jpeg"
+            alt="Foto de Samyr"
+            width={128}
+            height={128}
+            priority
+            className="size-28 rounded-full border-2 border-violet/60 object-cover shadow-[0_0_30px_-6px_var(--glow-violet)] sm:size-32"
+          />
+        </motion.div>
+
         <motion.p
           variants={item}
-          className="mb-4 flex items-center gap-3 text-sm tracking-[0.35em] text-muted-foreground uppercase"
+          className="mb-3 flex items-center gap-3 text-sm tracking-[0.35em] text-muted-foreground uppercase"
         >
           <span className="h-px w-8 bg-gradient-to-r from-transparent to-violet" />
           Hola, soy

@@ -11,6 +11,7 @@ export const profile: Profile = {
   description:
     'Desarrollo aplicaciones web modernas, funcionales y con una experiencia de usuario cuidada. Me apasiona el frontend, la arquitectura de software y el aprendizaje continuo.',
   email: 'samyrjauregui@gmail.com', // TODO: reemplazar con tu correo real
+  phone: '+51 934913721',
   github: 'https://github.com/xsamyr', // TODO: reemplazar con tu usuario real de GitHub
   linkedin: 'https://www.linkedin.com/in/samyr-jauregui-angulo-5a8172301/', // TODO: reemplazar con tu perfil real de LinkedIn
   cvUrl: '/cv/Samyr-CV.pdf',

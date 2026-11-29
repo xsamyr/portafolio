@@ -16,6 +16,7 @@ export interface Profile {
   headline: string
   description: string
   email: string
+  phone: string
   github: string
   linkedin: string
   cvUrl: string

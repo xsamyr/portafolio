@@ -8,7 +8,7 @@ const typeConfig: Record<
   EducationType,
   { label: string; icon: IconComponent }
 > = {
-  degree: { label: 'Titulación', icon: GraduationCap },
+  degree: { label: 'Bachiller', icon: GraduationCap },
   course: { label: 'Curso', icon: BookOpen },
   certification: { label: 'Certificación', icon: Award },
 }
