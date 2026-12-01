@@ -6,21 +6,24 @@ export const profile: Profile = {
   name: 'Samyr Hydeki Jauregui Angulo',
   shortName: 'Samyr Jauregui',
   initials: 'S.',
-  role: 'Frontend Developer',
+  role: 'Full stack Developer',
   headline: 'Ingeniero Informático',
   description:
-    'Desarrollo aplicaciones web modernas, funcionales y con una experiencia de usuario cuidada. Me apasiona el frontend, la arquitectura de software y el aprendizaje continuo.',
-  email: 'samyrjauregui@gmail.com', // TODO: reemplazar con tu correo real
+    'Desarrollo aplicaciones web modernas y completas, desde interfaces intuitivas y responsivas hasta soluciones backend eficientes. Me apasiona el desarrollo Full Stack, la arquitectura de software y el aprendizaje continuo, siempre buscando crear soluciones escalables y de calidad',
+  email: 'samyrjauregui@gmail.com',
   phone: '+51 934913721',
-  github: 'https://github.com/xsamyr', // TODO: reemplazar con tu usuario real de GitHub
-  linkedin: 'https://www.linkedin.com/in/samyr-jauregui-angulo-5a8172301/', // TODO: reemplazar con tu perfil real de LinkedIn
+  github: 'https://github.com/xsamyr',
+  linkedin: 'https://www.linkedin.com/in/samyr-jauregui-angulo-5a8172301/',
   cvUrl: '/cv/Samyr-CV.pdf',
   about: [
-    'Soy Ingeniero Informático egresado, con una formación sólida en los fundamentos de la computación y el desarrollo de software.',
-    'Mi interés se centra en el desarrollo frontend: disfruto transformar ideas en interfaces modernas, funcionales y agradables de usar.',
-    'Me enfoco en crear aplicaciones web con arquitectura limpia, buenas prácticas y código que sea fácil de mantener y escalar.',
-    'Valoro el aprendizaje continuo: cada proyecto es una oportunidad para profundizar en nuevas tecnologías y mejorar mi forma de construir.',
-  ],
+
+
+    'Soy Ingeniero Informático con grado de bachiller, con una sólida formación en los fundamentos de la computación y el desarrollo de software.',
+    'Me especializo en el desarrollo Full Stack, disfrutando tanto de crear interfaces modernas, intuitivas y responsivas como de desarrollar la lógica y los servicios que hacen funcionar las aplicaciones.',
+    'Me enfoco en construir aplicaciones web completas, aplicando buenas prácticas, arquitectura limpia y código mantenible, seguro y escalable.',
+    'Me apasiona el aprendizaje continuo y la exploración de nuevas tecnologías, buscando mejorar constantemente mis habilidades y crear soluciones que aporten valor.'
+
+  ]
 }
 
 export const socialLinks: SocialLink[] = [

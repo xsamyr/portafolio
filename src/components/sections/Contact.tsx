@@ -23,9 +23,9 @@ const channels: {
   {
     label: 'Teléfono',
     value: profile.phone,
-    href: null,
+    href: `https://wa.me/${profile.phone.replace(/\D/g, '')}`,
     icon: Phone,
-    external: false,
+    external: true,
   },
   {
     label: 'GitHub',

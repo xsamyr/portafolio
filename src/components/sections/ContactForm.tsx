@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Loader2, Mail, Send } from 'lucide-react'
+import { Check, Loader2, Mail, Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -12,14 +12,38 @@ import { Textarea } from '@/components/ui/textarea'
 import { profile } from '@/data'
 
 const contactSchema = z.object({
-  name: z.string().min(2, 'Escribe tu nombre (mínimo 2 caracteres)'),
-  email: z.string().email('Escribe un correo electrónico válido'),
-  message: z.string().min(10, 'Cuéntame un poco más (mínimo 10 caracteres)'),
+  name: z
+    .string()
+    .trim()
+    .min(1, 'El nombre es obligatorio')
+    .min(2, 'Escribe tu nombre (mínimo 2 caracteres)'),
+  email: z
+    .string()
+    .trim()
+    .min(1, 'El correo es obligatorio')
+    .email('Escribe un correo electrónico válido'),
+  message: z
+    .string()
+    .trim()
+    .min(1, 'El mensaje es obligatorio')
+    .min(10, 'Cuéntame un poco más (mínimo 10 caracteres)'),
 })
 
 type ContactValues = z.infer<typeof contactSchema>
 
 type Status = 'idle' | 'opening' | 'opened'
+
+const buildGmailUrl = (subject?: string, body?: string) => {
+  const query = [
+    'view=cm',
+    'fs=1',
+    `to=${encodeURIComponent(profile.email)}`,
+    ...(subject ? [`su=${encodeURIComponent(subject)}`] : []),
+    ...(body ? [`body=${encodeURIComponent(body)}`] : []),
+  ].join('&')
+
+  return `https://mail.google.com/mail/?${query}`
+}
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle')
@@ -33,22 +57,24 @@ export function ContactForm() {
   })
 
   const onSubmit = (values: ContactValues) => {
+    const subject = `Mensaje de ${values.name} <${values.email}> - portafolio`
+    const body = `${values.message}\n\n— ${values.name} (${values.email})`
+
     setStatus('opening')
-    const subject = encodeURIComponent(
-      `Mensaje de ${values.name} desde tu portafolio`,
-    )
-    const body = encodeURIComponent(
-      `${values.message}\n\n— ${values.name} (${values.email})`,
-    )
-    window.location.assign(
-      `mailto:${profile.email}?subject=${subject}&body=${body}`,
-    )
-    setStatus('opened')
+    window.open(buildGmailUrl(subject, body), '_blank', 'noopener,noreferrer')
+    window.setTimeout(() => setStatus('opened'), 350)
   }
+
+  const handleInput = () => {
+    if (status === 'opened') setStatus('idle')
+  }
+
+  const isPreparing = status === 'opening'
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
+      onInput={handleInput}
       noValidate
       className="glass rounded-2xl p-6 sm:p-8"
     >
@@ -105,13 +131,19 @@ export function ContactForm() {
 
       <Button
         type="submit"
-        disabled={isSubmitting || status === 'opening'}
+        disabled={isSubmitting || isPreparing}
+        aria-busy={isPreparing}
         className="glow-violet mt-6 h-11 w-full gap-2 px-6"
       >
-        {status === 'opening' ? (
+        {isPreparing ? (
           <>
             <Loader2 className="size-4 animate-spin" />
-            Preparando correo...
+            Abriendo Gmail...
+          </>
+        ) : status === 'opened' ? (
+          <>
+            <Check className="size-4" />
+            Correo preparado
           </>
         ) : (
           <>
@@ -126,10 +158,12 @@ export function ContactForm() {
           <div className="flex items-start gap-2 rounded-lg border border-neon/30 bg-neon/10 p-3 text-sm text-foreground">
             <Mail className="mt-0.5 size-4 shrink-0 text-neon" />
             <p>
-              Se abrió tu aplicación de correo con el mensaje listo para enviar.
-              Si no ocurrió nada, escríbeme directamente a{' '}
+              Debería haberse abierto Gmail en una pestaña nueva con el mensaje
+              listo para enviar. Si no ocurrió nada, escríbeme directamente a{' '}
               <a
-                href={`mailto:${profile.email}`}
+                href={buildGmailUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-neon underline-offset-4 hover:underline"
               >
                 {profile.email}

@@ -32,7 +32,7 @@ export function About() {
         <Reveal>
           <SectionTitle
             eyebrow="Sobre mí"
-            title="Ingeniero Informático con enfoque frontend"
+            title="Ingeniero Informático con enfoque full stack"
           />
         </Reveal>
 

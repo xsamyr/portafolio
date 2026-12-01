@@ -17,13 +17,13 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Samyr | Frontend Developer',
+    default: 'Samyr | Full Stack Developer',
     template: '%s | Samyr',
   },
   description:
-    'Portafolio de Samyr, Ingeniero Informático y Frontend Developer especializado en el desarrollo de aplicaciones web con React, Next.js y TypeScript.',
+    'Portafolio de Samyr, Ingeniero Informático y Full Stack Developer especializado en el desarrollo de aplicaciones web con React, Next.js y TypeScript.',
   keywords: [
-    'Frontend Developer',
+    'Full Stack Developer',
     'Next.js',
     'React',
     'TypeScript',
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   ],
   icons: { icon: '/favicon.svg' },
   openGraph: {
-    title: 'Samyr | Frontend Developer',
+    title: 'Samyr | Full Stack Developer',
     description:
-      'Portafolio de Samyr, Ingeniero Informático y Frontend Developer especializado en el desarrollo de aplicaciones web con React, Next.js y TypeScript.',
+      'Portafolio de Samyr, Ingeniero Informático y Full Stack Developer especializado en el desarrollo de aplicaciones web con React, Next.js y TypeScript.',
     type: 'website',
     locale: 'es_ES',
   },
